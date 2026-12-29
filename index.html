@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>プロテウス：変形銃無双</title>
+<meta name="description" content="撃つほど勝手に変形する銃で、帝国軍をまとめて吹き飛ばす。ブラウザですぐ遊べる無双シューティングの無料デモ。PCとスマホに対応。">
+<meta name="theme-color" content="#0b2b33">
+<meta property="og:type" content="website">
+<meta property="og:title" content="プロテウス：変形銃無双">
+<meta property="og:description" content="撃つほど勝手に変形する銃で、帝国軍をまとめて吹き飛ばす。ブラウザですぐ遊べる無料デモ。">
+<meta property="og:image" content="https://sei-ban.github.io/proteus-demo/img/og.jpg">
+<meta property="og:url" content="https://sei-ban.github.io/proteus-demo/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Dela+Gothic+One&family=IBM+Plex+Sans+JP:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+:root{--ink:#fff4e6;--deep:#0b2b33;--deeper:#071d23;--hot:#ff5a36;--core:#7df3e6;--sand:#ffc08a;--pad:clamp(20px,6vw,96px);--disp:"Dela Gothic One","Hiragino Kaku Gothic StdN","Yu Gothic",sans-serif;--body:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+html:lang(ko){--disp:"Black Han Sans","Malgun Gothic",sans-serif;--body:"IBM Plex Sans KR","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.75 var(--body);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.15;margin:0;text-wrap:balance;word-break:auto-phrase}
+:lang(ko) h1,:lang(ko) h2,:lang(ko) h3,:lang(ko) p{word-break:keep-all}
+p{margin:0}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--core);outline-offset:4px}
+.go{display:inline-block;background:var(--hot);color:#fff;font:400 clamp(22px,2.4vw,30px)/1 var(--disp);text-decoration:none;padding:.8em 1.7em;border-radius:4px;transition:background .15s}
+.go:hover{background:#ff7350}
+#lang{position:absolute;z-index:2;right:var(--pad);top:22px;background:#0b2b33b0;color:var(--ink);border:1px solid #fff4e680;border-radius:4px;font:600 15px/1 var(--body);min-height:44px;padding:0 16px;cursor:pointer}
+#lang:hover{background:var(--deep)}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b2b33 0,#0b2b33cc 26%,#0b2b3300 68%)}
+.hero>div{position:relative;z-index:1;padding:0 var(--pad) clamp(36px,7vh,80px);max-width:1100px}
+h1{font-size:clamp(62px,11.5vw,168px);line-height:.95;margin-left:-.04em}
+h1 small{display:block;font-size:max(.36em,28px);line-height:1.2;color:var(--sand);margin:.3em 0 0 .1em}
+.hero p{font-size:clamp(17px,1.6vw,21px);max-width:34em;margin:20px 0 28px}
+
+.morph{background:var(--deeper);position:relative}
+.stage{position:relative}
+.stage video{width:100%;aspect-ratio:16/9;max-height:84vh;object-fit:cover}
+.cap{position:absolute;left:var(--pad);top:clamp(28px,8vh,88px);max-width:min(620px,48vw);text-shadow:0 2px 18px #0b2b3399}
+.cap h2{font-size:clamp(28px,4vw,60px)}
+#now{position:absolute;left:var(--pad);bottom:clamp(20px,5vh,48px);text-shadow:0 1px 10px #0b2b33e0;font-weight:600}
+#now b{display:block;font:400 clamp(26px,3vw,44px)/1.2 var(--disp)}
+.guns{display:grid;grid-template-columns:repeat(8,1fr);list-style:none;margin:0;padding:0;background:var(--sand)}
+.guns button{width:100%;height:100%;background:none;border:0;border-top:5px solid #0000;color:#2a1206;font:600 14px/1.3 var(--body);padding:14px 6px 18px;cursor:pointer;transition:background .15s}
+.guns img{width:100%;height:auto}
+.guns button:hover{background:#ffd3ae}
+.guns [aria-pressed=true],.guns [aria-pressed=true]:hover{border-color:var(--hot);background:var(--ink)}
+.guns button:focus-visible{outline-color:#2a1206;outline-offset:-5px}
+
+.play{padding:clamp(72px,12vw,160px) 0 0}
+.play>h2,.play>p{padding:0 var(--pad)}
+.play>h2,.how h2,.end h2{font-size:clamp(32px,5.2vw,76px)}
+.play>p{max-width:calc(38em + 2*var(--pad));margin-top:20px}
+.row{display:grid;grid-template-columns:1.62fr 1fr;align-items:end;gap:clamp(20px,4vw,64px);margin-top:clamp(48px,7vw,96px);padding-right:var(--pad)}
+.row img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.row.r{grid-template-columns:1fr 1.62fr;padding:0 0 0 var(--pad)}.row.r img{order:2}
+.row h3{font-size:clamp(24px,2.7vw,40px);margin-bottom:12px}
+
+.how{padding:clamp(80px,12vw,160px) var(--pad)}
+.how>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);margin-top:40px}
+.how h3{font-size:24px;color:var(--sand);margin-bottom:10px}
+dl{display:grid;grid-template-columns:max-content 1fr;margin:0}
+dt,dd{margin:0;padding:11px 0;border-top:1px solid #fff4e626}
+dt{padding-right:24px;font-weight:600}
+.how small{display:block;margin-top:28px;font-size:15px;opacity:.8}
+
+.end{background:var(--sand);color:#2a1206;padding:clamp(64px,10vw,130px) var(--pad);display:flex;flex-wrap:wrap;gap:32px 64px;align-items:center;justify-content:space-between}
+.end .go{background:#2a1206}.end .go:hover{background:#4a2410}.end :focus-visible{outline-color:#2a1206}
+footer{padding:28px var(--pad) 40px;font-size:14px;opacity:.75}
+
+@media(max-width:820px){
+ .stage video{aspect-ratio:4/3;object-position:56% 50%}
+ .cap{position:static;max-width:none;padding:64px var(--pad) 28px;text-shadow:none}
+ #now{left:20px;bottom:14px}
+ .guns{grid-template-columns:repeat(4,1fr)}.guns button{font-size:12px;padding:8px 2px 12px}
+ .row,.row.r{grid-template-columns:1fr;padding:0}.row.r img{order:0}.row div{padding:0 var(--pad)}
+ .how>div{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<button id="lang" type="button" lang="ko">한국어</button>
+<header class="hero">
+ <video id="hv" poster="img/play.jpg" muted loop playsinline preload="auto" aria-hidden="true"><source src="img/play.webm" type="video/webm"><source src="img/play.mp4" type="video/mp4"></video>
+ <div>
+  <h1><span data-ko="프로테우스">プロテウス</span><small data-ko="변신 총 무쌍">変形銃無双</small></h1>
+  <p data-ko="추락한 행성에서 총 한 자루를 주웠다. 쏠수록 제멋대로 조각나 더 큰 무기로 변한다. 몰려오는 제국군을 통째로 날려 버리자.">墜落した惑星で、一丁の銃を拾った。撃つほど勝手にバラバラになり、もっと大きな武器へ変形する。押し寄せる帝国軍を、まとめて吹き飛ばせ。</p>
+  <a class="go" href="play/" data-ko="지금 플레이">今すぐ遊ぶ</a>
+ </div>
+</header>
+<main>
+<section class="morph">
+ <div class="stage">
+  <div class="cap"><h2 data-ko="권총 한 자루가 여덟 가지로 변신한다">一丁のピストルが、八つの姿に変わる</h2></div>
+  <video id="mv" poster="img/morph.jpg" muted loop playsinline preload="metadata" aria-hidden="true"><source src="img/morph.webm" type="video/webm"><source src="img/morph.mp4" type="video/mp4"></video>
+  <p id="now"><b></b><span></span></p>
+ </div>
+ <ul class="guns" id="guns"></ul>
+</section>
+<section class="play">
+ <h2 data-ko="게임을 못해도 잘해 보인다">下手でも、うまく見える</h2>
+ <p data-ko="조준은 게임이 도와준다. 어려운 연속 입력도 없다. 마음껏 쏘고, 베고, 받아치면 된다.">照準はゲームが手伝ってくれる。難しいコマンドもない。撃って、斬って、弾き返すだけでいい。</p>
+ <div class="row"><img src="img/s1.jpg" alt="" loading="lazy"><div><h3 data-ko="쏟아지는 적을 썰어 버린다">群れごと斬り飛ばす</h3><p data-ko="베기를 누르고 있으면 총이 칼날로 변하고, 적에게 알아서 달려든다.">斬撃ボタンを押しっぱなしにすると、銃が刃に変形し、敵へ勝手に飛び込んでいく。</p></div></div>
+ <div class="row r"><img src="img/s2.jpg" alt="" loading="lazy"><div><h3 data-ko="붉은 선은 받아치라는 신호">赤い線は、弾き返す合図</h3><p data-ko="저격병의 조준선이 굵어지면 버튼 하나로 패링. 성공하면 스킬 쿨타임이 줄어든다.">狙撃兵の照準線が太くなったら、ボタン一つでパリィ。決まればスキルのクールタイムが縮む。</p></div></div>
+ <div class="row"><img src="img/s3.jpg" alt="" loading="lazy"><div><h3 data-ko="장갑차도 비행선도 빨아들인다">装甲車も飛行船も吸い込む</h3><p data-ko="총마다 스킬이 하나씩 있다. 후반의 총일수록 화면이 정신없어진다.">銃ごとに専用スキルを一つ。後半の銃ほど、画面は手がつけられなくなる。</p></div></div>
+</section>
+<section class="how">
+ <h2 data-ko="조작법">操作方法</h2>
+ <div>
+  <div><h3>PC</h3><dl>
+   <dt>WASD</dt><dd data-ko="이동">移動</dd>
+   <dt data-ko="왼쪽 클릭">左クリック</dt><dd data-ko="사격">射撃</dd>
+   <dt data-ko="오른쪽 클릭">右クリック</dt><dd data-ko="베기">斬撃</dd>
+   <dt data-ko="스페이스">スペース</dt><dd data-ko="패링, 회피">パリィ、回避</dd>
+   <dt>Q</dt><dd data-ko="총 스킬">銃のスキル</dd>
+   <dt>F</dt><dd data-ko="무쌍 난무">無双乱舞</dd>
+   <dt data-ko="휠">ホイール</dt><dd data-ko="총 변신">銃を変形</dd>
+  </dl></div>
+  <div><h3 data-ko="휴대폰">スマホ</h3><dl>
+   <dt data-ko="왼쪽 밀기">左側スライド</dt><dd data-ko="이동">移動</dd>
+   <dt data-ko="오른쪽 밀기">右側スライド</dt><dd data-ko="시점 돌리기 (사격은 자동)">視点を動かす（射撃は自動）</dd>
+   <dt data-ko="버튼">ボタン</dt><dd data-ko="베기, 패링, 스킬, 무쌍 난무">斬撃、パリィ、スキル、無双乱舞</dd>
+   <dt data-ko="총 그림">銃の絵</dt><dd data-ko="총 변신">銃を変形</dd>
+  </dl></div>
+ </div>
+ <small data-ko="설치 없이 최신 브라우저에서 바로 실행됩니다. 소리가 나오니 음량에 주의하세요. 화면 번쩍임과 폭발 효과가 많습니다.">インストール不要。最新のブラウザですぐに動きます。音が出ます。画面の点滅や爆発の演出が多く含まれます。</small>
+</section>
+<section class="end"><h2 data-ko="한 판 하고 가자">一戦、どうぞ</h2><a class="go" href="play/" data-ko="지금 플레이">今すぐ遊ぶ</a></section>
+</main>
+<footer data-ko="프로테우스: 변신 총 무쌍 데모 버전. 3D 표시에 three.js (MIT License)를 사용합니다.">プロテウス：変形銃無双 デモ版。3D表示に three.js（MIT License）を使用しています。</footer>
+<script>
+const $=i=>document.getElementById(i);
+// 이름, 한 줄 설명, 스킬 (일본어 / 한국어)
+const GUNS=[
+[['ピストル','一発で一体','ヘッドロックオン'],['권총','한 발에 한 놈','헤드 락온']],
+[['ショットガン','目の前がすべて消し飛ぶ','回転乱射'],['산탄총','앞이 전부 사라진다','회전 난사']],
+[['スナイパー','一直線に貫く','追尾跳弾'],['저격총','일직선을 관통한다','추적 도탄']],
+[['ガトリング','弾の雨を浴びせろ','弾幕ストーム'],['개틀링','총알이 비처럼 쏟아진다','탄막 폭풍']],
+[['ミサイル','空の果てまで追いかける','全弾発射'],['미사일 포드','하늘까지 쫓아간다','전탄 발사']],
+[['ソーランチャー','跳ねて跳ねて斬り刻む','ソーバースト'],['톱날 발사기','튕기고 또 튕긴다','톱날 폭발']],
+[['ブラックホール','吸い込んで吹き飛ばす','双子の特異点'],['블랙홀 포','빨아들이고 터뜨린다','쌍둥이 특이점']],
+[['オメガ','全部まとめてぶっ放せ','終末交響曲'],['오메가','전부 다, 한꺼번에','종말 교향곡']]];
+const SEG=40/24,mv=$('mv'),hv=$('hv'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lang='ja',cur=-1;try{if(localStorage.getItem('proteus-lang')==='ko')lang='ko';}catch{}
+const btns=GUNS.map((g,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML=`<img src="img/gun${i+1}.webp" alt="" width="800" height="450"><span></span>`;b.onclick=()=>{mv.currentTime=still?i*SEG+1.35:i*SEG+.02;show(i);if(!still)mv.play().catch(()=>{});};li.append(b);$('guns').append(li);return b;});
+function show(i){cur=i;btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const g=GUNS[i][lang==='ko'?1:0];$('now').firstChild.textContent=g[0];$('now').lastChild.textContent=g[1]+(lang==='ko'?' / 스킬: ':' ／ スキル：')+g[2];}
+mv.ontimeupdate=()=>{const i=Math.min(7,Math.floor(mv.currentTime/SEG));if(i!==cur)show(i);};
+const texts=[...document.querySelectorAll('[data-ko]')].map(e=>[e,e.textContent,e.dataset.ko]);
+function setLang(l){lang=l;document.documentElement.lang=l;for(const [e,ja,ko] of texts)e.textContent=l==='ko'?ko:ja;document.title=l==='ko'?'프로테우스: 변신 총 무쌍':'プロテウス：変形銃無双';btns.forEach((b,i)=>b.lastChild.textContent=GUNS[i][l==='ko'?1:0][0]);$('lang').textContent=l==='ko'?'日本語':'한국어';$('lang').lang=l==='ko'?'ja':'ko';show(Math.max(0,cur));}
+$('lang').onclick=()=>{setLang(lang==='ko'?'ja':'ko');try{localStorage.setItem('proteus-lang',lang);}catch{}};
+setLang(lang);
+// 화면에 보일 때만 재생
+if(!still)new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause();},{threshold:.15}).observe(hv);
+if(!still){const o=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?mv.play().catch(()=>{}):mv.pause();},{threshold:.15});o.observe(mv);}
+</script>
+</body>
+</html>
